@@ -1,0 +1,487 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    color: #fff;
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 30px;
+    overflow-x: hidden;
+}
+
+/* Glassmorphism header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    padding: 22px 35px;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    margin-bottom: 40px;
+    color: white;
+    animation: headerSlide 0.8s ease-out;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@keyframes headerSlide {
+    from {
+        transform: translateY(-25px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+header h1 {
+    font-weight: 700;
+    font-size: 32px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+header h1 i {
+    color: #64FFDA;
+    font-size: 36px;
+}
+
+/* Modern button styles */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: 0.5s;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn-add {
+    background: linear-gradient(45deg, #64FFDA, #00BFA5);
+    color: #0f0c29;
+}
+
+.btn-add:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 12px 25px rgba(100, 255, 218, 0.35);
+}
+
+/* Container and card styles */
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: all 0.4s ease;
+    animation: cardAppear 0.6s ease-out;
+    animation-fill-mode: both;
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    position: relative;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent, rgba(100, 255, 218, 0.05), transparent);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+.card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.card:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.card:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.card:nth-child(5) {
+    animation-delay: 0.5s;
+}
+
+.card:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.card h2 {
+    background: linear-gradient(45deg, #2979FF, #2962FF);
+    color: white;
+    padding: 25px;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.card h2 i {
+    font-size: 26px;
+    color: #64FFDA;
+}
+
+/* Modern table styling */
+.card table {
+    width: 100%;
+    border-collapse: collapse;
+    padding: 0 25px;
+}
+
+.card tr {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: background 0.3s ease;
+}
+
+.card tr:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.card tr:last-child {
+    border-bottom: none;
+}
+
+.card td {
+    padding: 18px 12px;
+    font-size: 16px;
+}
+
+.card td:first-child {
+    font-weight: 500;
+    color: #64FFDA;
+    width: 35%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card td:last-child {
+    color: #E0F7FA;
+    font-weight: 400;
+}
+
+/* Meta information styling */
+.meta {
+    padding: 20px 25px;
+    background: rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 14px;
+    color: #B2EBF2;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.meta span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Action buttons */
+.actions {
+    padding: 25px;
+    display: flex;
+    gap: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.btn-edit,
+.btn-delete {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    border: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-edit {
+    background: linear-gradient(45deg, #00B0FF, #0091EA);
+    color: white;
+}
+
+.btn-edit:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 176, 255, 0.4);
+}
+
+.btn-delete {
+    background: linear-gradient(45deg, #FF5252, #FF1744);
+    color: white;
+}
+
+.btn-delete:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(255, 82, 82, 0.4);
+}
+
+.delete-form {
+    display: inline;
+}
+
+/* Footer styling */
+footer {
+    text-align: center;
+    padding: 30px;
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+    color: #E0F7FA;
+    border-radius: 18px;
+    margin-top: 60px;
+    box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.2);
+    animation: fadeIn 1s ease-out;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+footer p {
+    font-size: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Floating animation for cards */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.card:hover {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .actions {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .btn-edit,
+    .btn-delete {
+        justify-content: center;
+    }
+
+    .card table {
+        padding: 0 15px;
+    }
+
+    .card td {
+        padding: 15px 8px;
+    }
+}
+
+/* Popup overlay */
+.confirm-popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    animation: fadeIn 0.35s ease forwards;
+}
+
+/* Popup box */
+.confirm-box {
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    padding: 2rem 2.5rem;
+    border-radius: 18px;
+    width: 380px;
+    max-width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    transform: scale(0.9) translateY(30px);
+    opacity: 0;
+    animation: popUp 0.4s ease forwards;
+    border: 1px solid rgba(100, 255, 218, 0.3);
+}
+
+/* Title */
+.confirm-box h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.8rem;
+    color: #64FFDA;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-shadow: 0 0 10px rgba(100, 255, 218, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Message */
+.confirm-box p {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #B2EBF2;
+    margin-bottom: 1.8rem;
+    opacity: 0.9;
+}
+
+/* Buttons */
+.confirm-box .buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.yes-btn,
+.no-btn {
+    padding: 0.65rem 1.2rem;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    transform: translateY(0);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Yes button (main action) */
+.yes-btn {
+    background: linear-gradient(135deg, #64FFDA, #B2EBF2);
+    color: #0f0c29;
+}
+
+.yes-btn:hover {
+    background: linear-gradient(135deg, #B2EBF2, #64FFDA);
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 6px 18px rgba(100, 255, 218, 0.5);
+}
+
+/* No button (cancel) */
+.no-btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: #B2EBF2;
+    border: 1px solid rgba(178, 235, 242, 0.4);
+}
+
+.no-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 6px 18px rgba(178, 235, 242, 0.4);
+}
+
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes popUp {
+    from {
+        transform: scale(0.9) translateY(30px);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+    }
+}

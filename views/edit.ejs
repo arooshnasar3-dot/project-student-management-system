@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Student</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/editstyle.css" />
+</head>
+
+<body>
+
+  <div class="form-container">
+    <h1><i class="fa-solid fa-user-pen"></i> Edit Student</h1>
+    <p>Update the student’s information below with the latest details.</p>
+
+    <form action="/students/<%= student._id %>?_method=PUT" method="POST">
+      <div class="input-group">
+        <input type="text" name="name" value="<%= student.name %>" placeholder="Full Name" required>
+        <i class="fa-solid fa-user"></i>
+      </div>
+
+      <div class="input-group">
+        <input type="number" name="roll_no" value="<%= student.roll_no %>" placeholder="Roll Number" required>
+        <i class="fa-solid fa-hashtag"></i>
+      </div>
+
+      <div class="input-group">
+        <input type="text" name="class" value="<%= student.class %>" placeholder="Class" required>
+        <i class="fa-solid fa-chalkboard"></i>
+      </div>
+
+      <div class="input-group">
+        <input type="text" name="field" value="<%= student.field %>" placeholder="Field">
+        <i class="fa-solid fa-book"></i>
+      </div>
+
+      <div class="input-group">
+        <input type="text" name="subjects" value="<%= student.subjects %>" placeholder="Subjects">
+        <i class="fa-solid fa-book-open"></i>
+      </div>
+
+      <div class="input-group">
+        <textarea name="marks"
+          placeholder='Marks JSON e.g. {"Math":85,"Physics":90}'><%= JSON.stringify(student.marks) %></textarea>
+        <i class="fa-solid fa-chart-line"></i>
+      </div>
+
+      <button type="submit" class="btn btn-submit">
+        <i class="fa-solid fa-save"></i> Update Student
+      </button>
+    </form>
+
+    <a href="/students" class="btn btn-back">
+      <i class="fa-solid fa-arrow-left"></i> Back to Students
+    </a>
+  </div>
+  
+</body>
+
+</html>

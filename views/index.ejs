@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Student Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <header>
+    <h1><i class="fa-solid fa-user-graduate"></i> Student Management</h1>
+    <a href="/students/new" class="btn btn-add"><i class="fa-solid fa-plus"></i> Add New Student</a>
+  </header>
+
+  <div class="container">
+    <% students.forEach(student=> { %>
+      <div class="card">
+        <h2><i class="fa-solid fa-id-card"></i>
+          <%= student.name %>
+        </h2>
+        <table>
+          <tr>
+            <td><i class="fa-solid fa-hashtag"></i> Roll No:</td>
+            <td>
+              <%= student.roll_no %>
+            </td>
+          </tr>
+          <tr>
+            <td><i class="fa-solid fa-chalkboard"></i> Class:</td>
+            <td>
+              <%= student.class %>
+            </td>
+          </tr>
+          <tr>
+            <td><i class="fa-solid fa-book"></i> Field:</td>
+            <td>
+              <%= student.field %>
+            </td>
+          </tr>
+          <tr>
+            <td><i class="fa-solid fa-book-open"></i> Subjects:</td>
+            <td>
+              <%= student.subjects.join(", ") %></td>
+        </tr>
+        <tr>
+          <td><i class=" fa-solid fa-chart-line"></i> Marks:
+            </td>
+            <td>
+              <% if(student.marks && student.marks.size> 0) { %>
+                <% student.marks.forEach((val, key)=> { %>
+                  <span><b>
+                      <%= key %>
+                    </b>: <%= val %></span><br>
+                  <% }) %>
+                    <% } else { %>
+                      <em>No marks added</em>
+                      <% } %>
+            </td>
+          </tr>
+        </table>
+
+        <!-- CreatedAt & UpdatedAt -->
+        <div class="meta">
+          <span><i class="fa-regular fa-clock"></i> Created: <%= new Date(student.createdAt).toLocaleString() %></span>
+          <span><i class="fa-solid fa-pen-to-square"></i> Updated: <%= new Date(student.updatedAt).toLocaleString() %>
+          </span>
+        </div>
+
+        <div class="actions">
+          <a href="/students/<%= student._id %>/edit" class="btn-edit">
+            <i class="fa-solid fa-pen-to-square"></i> Edit
+          </a>
+          <form action="/students/<%= student._id %>?_method=DELETE" method="POST" style="display:inline;"
+            class="delete-form">
+            <button type="submit" class="btn-delete">
+              <i class="fa-solid fa-trash"></i> Delete
+            </button>
+          </form>
+        </div>
+
+      </div>
+      <% }) %>
+  </div>
+
+  <footer>
+    <p>&copy; <%= new Date().getFullYear() %> Student Management System | Built with ❤️</p>
+  </footer>
+  <script src=" script.js" />
+  </script>
+</body>
+
+</html>

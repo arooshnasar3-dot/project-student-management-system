@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Add Student</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/newstyle.css" />
+</head>
+
+<body>
+
+  <!-- Floating Orbs -->
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+
+  <div class="form-container">
+    <h1><i class="fa-solid fa-user-plus"></i> Add Student</h1>
+    <p>Fill in the details below to add a new student record.</p>
+
+    <form action="/students" method="POST">
+      <div class="input-group">
+        <input type="text" name="name" placeholder="Full Name" required>
+        <i class="fa-solid fa-user"></i>
+      </div>
+
+      <div class="input-group">
+        <input type="number" name="roll_no" placeholder="Roll Number" required>
+        <i class="fa-solid fa-hashtag"></i>
+      </div>
+
+      <div class="input-group">
+        <input type="text" name="class" placeholder="Class" required>
+        <i class="fa-solid fa-chalkboard"></i>
+      </div>
+
+      <div class="input-group">
+        <input type="text" name="field" placeholder="Field (Science / Arts)">
+        <i class="fa-solid fa-book"></i>
+      </div>
+
+      <div class="input-group">
+        <input type="text" name="subjects" placeholder="Subjects (comma separated)">
+        <i class="fa-solid fa-book-open"></i>
+      </div>
+
+      <div class="input-group">
+        <textarea name="marks" placeholder='Marks as JSON e.g. {"Math":85,"Physics":90}'></textarea>
+        <i class="fa-solid fa-chart-line"></i>
+      </div>
+
+      <button type="submit" class="btn btn-submit">
+        <i class="fa-solid fa-save"></i> Save Student
+      </button>
+    </form>
+
+    <a href="/students" class="btn btn-back">
+      <i class="fa-solid fa-arrow-left"></i> Back to Students
+    </a>
+  </div>
+  
+</body>
+
+</html>
