@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+ const mongoose = require("mongoose");
 const Student = require("./models/student.js"); // <-- make sure your student model file path is correct
 
 // Sample students
@@ -42,8 +42,22 @@ let allStudents = [
     marks: { Biology: 91, Chemistry: 87, Physics: 84 },
     created_at: new Date(),
     updated_at: new Date()
-  }
+  },
+  {
+     name: "Noor",
+    roll_no: 154,
+    class: "11th",
+    field: "Pre-Medical",
+    subjects: ["Biology", "Chemistry", "Physics"],
+    marks: { Biology: 93, Chemistry: 87, Physics: 84 },
+    created_at: new Date(),
+    updated_at: new Date()
+  },
+   
 ];
+
+
+
 
 // Insert students
 Student.insertMany(allStudents)
@@ -62,3 +76,10 @@ main().then(() => {
 async function main() {
   await mongoose.connect("mongodb://127.0.0.1:27017/SMS");
 }
+
+
+
+
+
+
+
